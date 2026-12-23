@@ -229,7 +229,14 @@
       if (/^Logga ut$|^Mitt konto$/i.test(t)) return 'in';
       if (/^Logga in$/i.test(t)) sawLogin = true;
     }
-    return sawLogin ? 'out' : 'unknown';
+    if (sawLogin) return 'out';
+    // v3.4: "Mitt Konto" i sidhuvudet är numera en div, inte en länk eller knapp – leta även bland korta div/span där
+    var hs = document.querySelectorAll('header div, header span');
+    for (var j = 0; j < hs.length && j < 400; j++) {
+      var u = hs[j].textContent || '';
+      if (u.length <= 30 && /^\s*(Logga ut|Mitt konto)\s*$/i.test(u)) return 'in';
+    }
+    return 'unknown';
   }
   function isLoggedIn() { return loginState() === 'in'; }
   function excludedUtm() {
