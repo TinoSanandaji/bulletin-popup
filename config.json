@@ -131,9 +131,9 @@
       "weight": 1,
       "theme": "jul-rod",
       "title": "Bulletin har öppet i jul.",
-      "body": "<strong>Julerbjudande – ett år till halva priset.</strong> Teckna en årsprenumeration på Bulletin för endast 725 kronor!",
+      "body": "<strong>Julerbjudande – ett år till halva priset.</strong>",
       "tagline": "God jul önskar vi på redaktionen",
-      "primary": "Ett år – 725 kr",
+      "primary": "Teckna en årsprenumeration för endast 725 kronor!",
       "primaryProduct": "yearHalf_J5",
       "secondary": ""
     },
@@ -142,9 +142,9 @@
       "weight": 1,
       "theme": "jul-gron",
       "title": "Bulletin har öppet i jul.",
-      "body": "<strong>Julerbjudande – ett år till halva priset.</strong> Teckna en årsprenumeration på Bulletin för endast 725 kronor!",
+      "body": "<strong>Julerbjudande – ett år till halva priset.</strong>",
       "tagline": "God jul önskar vi på redaktionen",
-      "primary": "Ett år – 725 kr",
+      "primary": "Teckna en årsprenumeration för endast 725 kronor!",
       "primaryProduct": "yearHalf_J6",
       "secondary": ""
     }
