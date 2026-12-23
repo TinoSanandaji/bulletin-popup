@@ -18,6 +18,7 @@ Nycklar i `config.json`:
 | `text` | rubrik, brödtext (`body`, `bodyShort`), tagline, knapptexter (`month`, `year`) |
 | `graven` | de fyra urklippen (rubrik, ingress, url) |
 | `variants` | varianterna; `weight: 0` stänger av en variant, `secondary: ""` = ingen årsknapp, `tagline: ""` = ingen tagline, `items: "@graven"` = urklippen |
+| `theme` (i en variant) | `"jul-rod"` eller `"jul-gron"` ger julrutan: röd eller grangrön med hängande stjärna, första meningen i `body` inom `<strong>` blir guldfärgad rad och `tagline` hamnar längst ned. Utan `theme`: den vanliga vita rutan |
 | `triggers` | `pageviewsBeforeShow`, `scrollPercent`, `secondsOnPage`, `exitIntent`, `minDelayMs` |
 | `frequency` | `dismissDays` (tyst efter ”Inte just nu”), `clickDays` (tyst efter klick) |
 | `excludePaths` | sidor (regex) där popupen aldrig visas |
