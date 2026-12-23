@@ -1,5 +1,5 @@
 /*!
- * Bulletin – prenumerationspopup v3.3 (2026-11-01) – motor + fjärrkonfiguration
+ * Bulletin – prenumerationspopup v3.4 (2026-12-23) – motor + fjärrkonfiguration
  * Fristående, inga beroenden. Laddas via en liten "loader" (bulletin-popup.loader.html) i GTM
  * eller i bulletin-web (_app); själva filen och config.json ligger på en plats Tino styr
  * (GitHub Pages). Texter, varianter, vikter, triggers och av/på ändras i config.json –
@@ -34,6 +34,9 @@
  *    oavsett hur läsaren lämnar popupen; "Inte just nu" = tyst dismissDays; klick på köp = tyst clickDays
  *    (värdena styrs i config.json – 1 nov 2026: alla tre = 1, dvs. max en gång per dygn).
  *  - Den diskreta listen efter avvisning är avstängd (barAfterDismiss) – slå på om den ska testas.
+ *  - Jultema (v3.4): "theme": "jul-rod" eller "jul-gron" på en variant ger en röd eller grangrön ruta med
+ *    hängande stjärna; första meningen i body sätts i <strong> och blir guldfärgad rad, och tagline visas
+ *    längst ned bredvid ”Inte just nu”. Utan theme visas den vanliga vita rutan, precis som förut.
  *
  * Allt som är rimligt att ändra ligger i config.json (samma nycklar som TEXT/GRAVEN/CONFIG nedan).
  * Felsökning: window.BulletinPopup.show('C') tvingar fram variant C (bokstav eller hela nyckeln);
@@ -295,6 +298,7 @@
   }
 
   // ---------------- CSS ----------------
+  var JUL_STAR = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 222\" role=\"presentation\"><path d=\"M100 0V32\" stroke=\"#F7F2EC\" stroke-width=\"2\"/><polygon points=\"100.0,126.0 83.0,90.7 100.0,30.0\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 100.0,30.0 117.0,90.7\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 117.0,90.7 175.1,66.1\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 175.1,66.1 138.2,117.3\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 138.2,117.3 193.6,147.4\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 193.6,147.4 130.6,150.4\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 130.6,150.4 141.7,212.5\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 141.7,212.5 100.0,165.2\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 100.0,165.2 58.3,212.5\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 58.3,212.5 69.4,150.4\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 69.4,150.4 6.4,147.4\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 6.4,147.4 61.8,117.3\" fill=\"#EFCB69\"/><polygon points=\"100.0,126.0 61.8,117.3 24.9,66.1\" fill=\"#FBEBB8\"/><polygon points=\"100.0,126.0 24.9,66.1 83.0,90.7\" fill=\"#EFCB69\"/></svg>";
   var CSS = '' +
   '.bp-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:' + CONFIG.zIndex + ';display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s ease}' +
   '.bp-backdrop.bp-in{opacity:1}' +
@@ -333,6 +337,20 @@
   '.bp-bar .bp-btn{padding:8px 14px;font-size:15px}' +
   '.bp-bar .bp-close{top:6px;right:6px;color:#bbb}' +
   '@media (max-width:600px){.bp-backdrop{align-items:flex-end;padding:0 10px 12vh}.bp-modal{max-width:none;border-radius:14px;transform:translateY(40px)}.bp-inner{padding:22px 18px 20px}.bp-title{font-size:27px}.bp-head{gap:12px;padding-right:30px;margin-bottom:12px}.bp-body,.bp-tagline{font-size:19px}.bp-clips{padding:10px 8px 12px;margin-bottom:14px}.bp-clip{padding:8px 12px 7px;width:95%}.bp-clip-1{margin-top:-5px}.bp-clip-2,.bp-clip-3{margin-top:-10px}.bp-clip-h{font-size:16px;margin:0}.bp-clip-p{display:none}.bp-body{margin-bottom:8px}.bp-btn{font-size:19px;padding:16px 20px}.bp-links{font-size:17px}.bp-bar{font-size:14px;padding:10px 40px 10px 12px;gap:10px}}' +
+  '.bp-jul{color:#F7F2EC;background:#9B1C1F radial-gradient(circle at calc(100% - 165px) 120px,rgba(255,204,0,.18),rgba(255,204,0,0) 270px)}' +
+  '.bp-jul.bp-jul-gron{background-color:#17442F}' +
+  '.bp-jul-star{position:absolute;top:0;right:70px;width:190px;pointer-events:none}.bp-jul-star svg{display:block;width:100%;height:auto}' +
+  '.bp-jul .bp-inner{padding:46px 46px 30px}' +
+  '.bp-jul .bp-head{min-height:150px;align-items:flex-end;margin:0 0 16px;padding-right:0}' +
+  '.bp-jul .bp-title{color:#F7F2EC;font-weight:600;font-size:56px;line-height:1.03;letter-spacing:-.015em;max-width:6.6em}' +
+  '.bp-jul .bp-body{color:#F7F2EC;font-size:22px;margin:0 0 22px}' +
+  '.bp-jul .bp-body strong{display:block;color:#F6DC95;font-size:26px;line-height:1.25;margin:0 0 6px;text-wrap:balance}' +
+  '.bp-jul .bp-links{color:#F7F2EC;flex-wrap:wrap;gap:4px 18px;margin-top:20px}' +
+  '.bp-jul .bp-links button{color:#F7F2EC}.bp-jul .bp-links [data-bp-close]{margin-left:auto}' +
+  '.bp-jul .bp-tagline{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:24px;color:#F7F2EC;margin:0 0 20px}' +
+  '.bp-jul .bp-sign{font-family:"Newsreader",Georgia,serif;font-size:24px;line-height:1.3;color:#F7F2EC}' +
+  '.bp-jul .bp-close{color:#F7F2EC}.bp-jul .bp-close:hover{background:rgba(255,255,255,.16);color:#fff}' +
+  '@media (max-width:600px){.bp-jul .bp-inner{padding:24px 20px 18px}.bp-jul-star{right:50px;width:104px}.bp-jul .bp-head{min-height:84px;margin-bottom:12px}.bp-jul .bp-title{font-size:36px}.bp-jul .bp-body{font-size:19px;margin-bottom:18px}.bp-jul .bp-body strong{font-size:21px}.bp-jul .bp-sign{font-size:20px}.bp-jul .bp-links{margin-top:16px}}' +
   '@media (prefers-reduced-motion:reduce){.bp-backdrop,.bp-modal,.bp-bar{transition:none}}';
 
   function injectCSS() {
@@ -378,23 +396,25 @@
   }
   function buildModal(v) {
     var c = materialize(CONFIG.variants[v]);
+    var jul = c.theme === 'jul-rod' || c.theme === 'jul-gron'; // jultema: röd eller grangrön ruta med stjärna
     var backdrop = document.createElement('div');
     backdrop.className = 'bp-backdrop'; backdrop.setAttribute('data-bp', '1');
     var yearBtnHtml =
         '<button type="button" class="bp-btn bp-primary" data-bp-product="' + (c.primaryProduct || 'month') + '">' + c.primary + '</button>' +
         (c.secondary ? '<button type="button" class="bp-btn bp-secondary" data-bp-product="' + (c.secondaryProduct || 'year') + '">' + c.secondary + '</button>' : '');
     backdrop.innerHTML =
-      '<div class="bp-modal" role="dialog" aria-modal="true" aria-labelledby="bp-title" aria-describedby="bp-body">' +
+      '<div class="bp-modal' + (jul ? ' bp-jul bp-' + c.theme : '') + '" role="dialog" aria-modal="true" aria-labelledby="bp-title" aria-describedby="bp-body">' +
         '<button type="button" class="bp-close" aria-label="Stäng" data-bp-close>&times;</button>' +
+        (jul ? '<div class="bp-jul-star" aria-hidden="true">' + JUL_STAR + '</div>' : '') +
         '<div class="bp-inner">' +
           '<div class="bp-head"><h2 class="bp-title" id="bp-title">' + fill(c.title) + '</h2></div>' +
           (c.kicker ? '<div class="bp-kicker">' + c.kicker + '</div>' : '') +
           (c.items && c.items.length ? '<div class="bp-clips">' + c.items.map(function (it, i) { var inner = '<span class="bp-clip-h">' + it.title + '</span>' + (it.lead ? '<span class="bp-clip-p">' + it.lead + '</span>' : ''); /* linkItems: false (config) = urklippen visas men gar inte att klicka pa */ return c.linkItems === false ? '<span class="bp-clip bp-clip-' + (i % 4) + '">' + inner + '</span>' : '<a class="bp-clip bp-clip-' + (i % 4) + '" href="' + it.url + '" data-bp-article>' + inner + '</a>'; }).join('') + '</div>' : '') +
           (c.body ? '<p class="bp-body" id="bp-body">' + fill(c.body) + '</p>' : '') +
-          (c.tagline ? '<p class="bp-tagline">' + c.tagline + '</p>' : '') +
+          (c.tagline && !(jul && !CONFIG.showTrialLink) ? '<p class="bp-tagline">' + c.tagline + '</p>' : '') +
           '<div class="bp-actions">' + yearBtnHtml + '</div>' +
           '<div class="bp-links">' +
-            (CONFIG.showTrialLink ? '<button type="button" data-bp-product="trial">' + CONFIG.products.trial.label + '</button>' : '<span></span>') +
+            (CONFIG.showTrialLink ? '<button type="button" data-bp-product="trial">' + CONFIG.products.trial.label + '</button>' : (jul && c.tagline ? '<span class="bp-sign">' + c.tagline + '</span>' : '<span></span>')) +
             '<button type="button" data-bp-close>Inte just nu</button>' +
           '</div>' +
         '</div>' +
